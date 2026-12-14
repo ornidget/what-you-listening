@@ -1,0 +1,36 @@
+{
+  "name": "ornidget",
+  "private": true,
+  "version": "0.4.0-beta.1",
+  "description": "Ornidget \u2014 What you listening?",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "tauri": "tauri",
+    "tauri:dev": "tauri dev",
+    "tauri:build": "tauri build",
+    "locales": "node scripts/locales.mjs",
+    "locales:check": "node scripts/locales.mjs --check",
+    "i18n:check": "node scripts/locales.mjs --check && node scripts/check-i18n.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "5.3.2",
+    "@tauri-apps/api": "2.12.5",
+    "i18next": "27.2.12",
+    "react": "19.2.9",
+    "react-dom": "19.2.9",
+    "react-i18next": "18.0.3"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "2.12.6",
+    "@vitejs/plugin-react": "6.2.1",
+    "sass": "1.108.2",
+    "socket.io-client": "4.8.3",
+    "vite": "8.3.8"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  }
+}

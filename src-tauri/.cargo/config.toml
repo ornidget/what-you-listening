@@ -1,0 +1,3 @@
+# Resolve dependências compatíveis com a versão mínima de Rust do projeto.
+[resolver]
+incompatible-rust-versions = "fallback"

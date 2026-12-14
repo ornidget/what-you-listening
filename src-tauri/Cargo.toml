@@ -1,0 +1,60 @@
+[package]
+name = "ornidget"
+version = "0.4.0-beta.1"
+description = "Ornidget — What you listening?"
+authors = ["Clovis Junior"]
+edition = "2021"
+rust-version = "1.90"
+
+[lib]
+# Nome distinto do binário para evitar conflito no Windows (recomendação do Tauri).
+name = "ornidget_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "=2.7.6", features = [] }
+
+[dependencies]
+tauri = { version = "=2.12.7", features = ["tray-icon", "image-png"] }
+tauri-plugin-log = "=2.10.2"
+tauri-plugin-single-instance = "=2.5.5"
+tauri-plugin-opener = "=2.7.2"
+tauri-plugin-autostart = "=2.7.0"
+socketioxide = { version = "=0.18.3", default-features = false, features = ["state"] }
+axum = { version = "0.8.9", default-features = false, features = ["http1", "json", "query", "tokio"] }
+tokio = { version = "1.53", features = ["rt-multi-thread", "net", "sync", "time", "macros"] }
+tower = { version = "0.5", default-features = false, features = ["limit"] }
+log = "0.4"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+time = { version = "0.3", features = ["formatting"] }
+encoding_rs = "0.8"
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "=0.62.2", features = [
+  "Foundation",
+  "Foundation_Collections",
+  "Media_Control",
+  "Storage_Streams",
+  "Win32_System_WinRT",
+  "Win32_System_Com",
+  "Win32_System_Threading",
+  "Win32_System_Diagnostics_ToolHelp",
+  "Win32_Media_Audio",
+] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+zbus = { version = "5.19", default-features = false, features = ["tokio"] }
+percent-encoding = "2"
+futures-util = { version = "0.3", default-features = false, features = ["std", "alloc"] }
+
+[dev-dependencies]
+tokio = { version = "1.53", features = ["process", "io-util"] }
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "unwind"
+strip = true

@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "reviewed": "2026-12-12",
+  "note": "Base de conhecimento local (nível documentação). Nada aqui conta como 'testado': o estado Supported só aparece quando o Ornidget OBSERVA uma sessão do player nesta máquina.",
+  "players": [
+    {
+      "id": "spotify",
+      "name": "Spotify",
+      "match": { "processes": ["spotify"], "app_ids": ["spotify"] },
+      "integrations": [
+        { "os": "windows", "method": "gsmtc", "level": 1, "requires": [], "limitations": [] },
+        { "os": "linux", "method": "mpris", "level": 1, "requires": [], "limitations": [] },
+        { "os": "macos", "method": "applescript", "level": 2, "requires": [{ "kind": "permission", "name": "automation" }], "limitations": [] }
+      ]
+    },
+    {
+      "id": "chrome",
+      "name": "Google Chrome / Chromium",
+      "match": { "processes": ["chrome", "chromium", "google-chrome", "chromium-browser"], "app_ids": ["chrome", "chromium"] },
+      "integrations": [
+        { "os": "windows", "method": "gsmtc", "level": 1, "requires": [], "limitations": ["browser_site_dependent"] },
+        { "os": "linux", "method": "mpris", "level": 1, "requires": [], "limitations": ["browser_site_dependent"] }
+      ]
+    },
+    {
+      "id": "edge",
+      "name": "Microsoft Edge",
+      "match": { "processes": ["msedge"], "app_ids": ["msedge", "edge"] },
+      "integrations": [
+        { "os": "windows", "method": "gsmtc", "level": 1, "requires": [], "limitations": ["browser_site_dependent"] }
+      ]
+    },
+    {
+      "id": "firefox",
+      "name": "Mozilla Firefox",
+      "match": { "processes": ["firefox", "firefox-bin"], "app_ids": ["firefox"] },
+      "integrations": [
+        { "os": "windows", "method": "gsmtc", "level": 1, "requires": [], "limitations": ["browser_site_dependent"] },
+        { "os": "linux", "method": "mpris", "level": 1, "requires": [], "limitations": ["browser_site_dependent"] }
+      ]
+    },
+    {
+      "id": "vlc",
+      "name": "VLC media player",
+      "match": { "processes": ["vlc"], "app_ids": ["vlc"] },
+      "integrations": [
+        {
+          "os": "windows", "method": "gsmtc", "level": 4,
+          "requires": [
+            {
+              "kind": "plugin", "name": "vlc-win10smtc", "url": "https://github.com/spmn/vlc-win10smtc",
+              "probe": { "type": "file_glob_near_exe", "dirs": ["plugins"], "pattern": "*smtc*" }
+            }
+          ],
+          "limitations": ["metadata_depends_on_plugin", "plugin_version_must_match"]
+        },
+        { "os": "linux", "method": "mpris", "level": 1, "requires": [], "limitations": [] }
+      ]
+    },
+    {
+      "id": "mpv",
+      "name": "mpv",
+      "match": { "processes": ["mpv"], "app_ids": ["mpv"] },
+      "integrations": [
+        {
+          "os": "linux", "method": "mpris", "level": 4,
+          "requires": [
+            {
+              "kind": "plugin", "name": "mpv-mpris", "url": "https://github.com/hoyon/mpv-mpris",
+              "probe": {
+                "type": "file_glob_in_dirs",
+                "dirs": ["~/.config/mpv/scripts", "/etc/mpv/scripts", "/usr/lib/mpv-mpris", "/usr/share/mpv/scripts"],
+                "pattern": "mpris*"
+              }
+            }
+          ],
+          "limitations": ["metadata_depends_on_plugin"]
+        }
+      ]
+    },
+    {
+      "id": "rhythmbox",
+      "name": "Rhythmbox",
+      "match": { "processes": ["rhythmbox"], "app_ids": ["rhythmbox"] },
+      "integrations": [
+        { "os": "linux", "method": "mpris", "level": 1, "requires": [], "limitations": [] }
+      ]
+    },
+    {
+      "id": "apple-music",
+      "name": "Music (Apple)",
+      "match": { "processes": ["music"], "app_ids": ["music"] },
+      "integrations": [
+        { "os": "macos", "method": "applescript", "level": 2, "requires": [{ "kind": "permission", "name": "automation" }], "limitations": [] }
+      ]
+    }
+  ]
+}

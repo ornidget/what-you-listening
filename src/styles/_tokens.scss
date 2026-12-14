@@ -1,0 +1,45 @@
+// Design system da especificação (seção 14). Cores em trios RGB para
+// permitir rgba(var(--x), alpha).
+@mixin light-tokens {
+  --bg: 241, 243, 243;
+  --surface: 227, 231, 232;          // "Foreground" da especificação
+  --surface-raised: 249, 251, 251;   // cards sobre o fundo
+  --border: 208, 214, 216;
+  --text: 22, 27, 29;
+  --text-secondary: 34, 41, 43;
+  --text-muted: 57, 68, 71;          // "Tertiary text"
+  color-scheme: light;
+}
+
+@mixin dark-tokens {
+  --bg: 34, 41, 43;
+  --surface: 22, 27, 29;
+  --surface-raised: 28, 34, 36;
+  --border: 75, 88, 91;
+  --text: 241, 243, 243;
+  --text-secondary: 227, 231, 232;
+  --text-muted: 208, 214, 216;
+  color-scheme: dark;
+}
+
+:root {
+  @include light-tokens;
+  --accent: 13, 148, 136;        // #0d9488
+  --accent-hover: 15, 118, 110;  // #0f766e
+  --dark-button: 9, 11, 12;      // #090b0c
+  --success: 22, 163, 74;
+  --warning: 249, 115, 22;
+  --error: 220, 38, 38;
+  --info: 2, 132, 199;
+  --radius: 10px;
+  --radius-sm: 6px;
+  --shadow: 0 4px 4px rgba(9, 11, 12, 0.12);
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --font: 'Manrope Variable', Manrope, -apple-system, BlinkMacSystemFont, Roboto, system-ui, 'Segoe UI', 'Yu Gothic UI', 'Hiragino Sans', 'Noto Sans CJK JP', 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans CJK KR', 'Microsoft YaHei UI', sans-serif;
+  --mono: ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', Menlo, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) { @include dark-tokens; }
+}
+:root[data-theme='dark'] { @include dark-tokens; }
