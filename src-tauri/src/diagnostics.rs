@@ -20,11 +20,15 @@ fn store() -> &'static Mutex<VecDeque<Entry>> {
 }
 
 pub fn record(message: impl Into<String>) {
+    // Mensagens técnicas podem citar caminhos (ex.: socket do D-Bus em /run/user/UID):
+    // limpa na entrada, então tudo que consome (interface, /status, exportação) já é seguro.
+    let home = crate::compat::probe::home();
+    let message = crate::privacy::scrub_text(&message.into(), home.as_deref().and_then(|h| h.to_str()));
     let mut q = store().lock().unwrap_or_else(|p| p.into_inner());
     if q.len() == CAPACITY {
         q.pop_front();
     }
-    q.push_back(Entry { at: SystemTime::now(), message: message.into() });
+    q.push_back(Entry { at: SystemTime::now(), message });
 }
 
 /// Do mais recente para o mais antigo.

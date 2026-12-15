@@ -9,6 +9,7 @@ mod compat;
 mod diagnostics;
 mod error;
 mod media;
+mod privacy;
 mod server;
 mod settings;
 mod source;

@@ -12,7 +12,7 @@ jobs:
         os: [windows-latest, ubuntu-24.04, macos-latest]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v4
 
       - name: Dependências Linux (WebKitGTK, bandeja, D-Bus)
         if: runner.os == 'Linux'

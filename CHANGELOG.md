@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.0-beta.1 (correção de privacidade na exportação de diagnósticos)
+- **Corrigido:** o diagnóstico exportado ainda expunha subdiretórios pessoais (`~\private-user-dir/spotify` no Windows). Agora **nenhum caminho é exportado**: o executável sai como `{ "name": "spotify.exe", "location": "user_profile" }` (categorias: `user_profile`, `program_files`, `system`, `other`). Textos de erro (incluindo `/api/v1/status → recentErrors`) têm caminhos pessoais substituídos por `[redacted-path]`. Identificadores de app que são caminhos viram só o nome do arquivo. Quando não há como sanitizar com segurança, o valor é `[redacted]`.
+- O campo `exePath` do diagnóstico exportado foi substituído por `exe`. Os caminhos usados internamente pela detecção e pelos adaptadores não mudaram.
+
 ## 0.4.0-beta.1
 **Novo**
 - **Compatibility Engine** (tela *Compatibility*): descobre aplicativos em execução (Linux: `/proc` + arquivos `.desktop`; Windows: processos e atividade de áudio — ainda não validado no Windows), cruza com as sessões observadas e com um catálogo local, e classifica cada app (Supported / Requires configuration / Missing plugin / Partial support / Not tested…), mostrando evidências (confirmadas ou hipóteses), requisitos, passos e limitações. "Verificar novamente" reexamina; nada é instalado nem executado.

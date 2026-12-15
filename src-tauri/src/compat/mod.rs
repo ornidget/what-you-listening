@@ -442,13 +442,5 @@ fn problem_of(a: &AppCompat) -> Option<Problem> {
     }
 }
 
-/// Mascara a pasta do usuário nos caminhos (para diagnósticos exportados).
-pub fn redact_path(path: &str) -> String {
-    match probe::home().and_then(|h| h.to_str().map(str::to_owned)) {
-        Some(home) if !home.is_empty() && path.starts_with(&home) => format!("~{}", &path[home.len()..]),
-        _ => path.to_owned(),
-    }
-}
-
 #[cfg(test)]
 mod tests;

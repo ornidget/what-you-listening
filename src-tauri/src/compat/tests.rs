@@ -165,14 +165,6 @@ fn report_comparison_ignores_the_check_time() {
 }
 
 #[test]
-fn paths_are_redacted_for_export() {
-    let home = probe::home().unwrap();
-    let p = home.join("apps/vlc").to_string_lossy().into_owned();
-    assert!(redact_path(&p).starts_with('~'));
-    assert_eq!(redact_path("/usr/bin/vlc"), "/usr/bin/vlc");
-}
-
-#[test]
 fn engine_only_produces_declared_translation_keys() {
     use std::collections::HashSet;
     let reasons: HashSet<_> = REASONS.iter().copied().collect();
@@ -222,3 +214,4 @@ fn an_observed_session_proves_the_app_is_running_even_under_another_process_name
     assert!(s.running);
     assert_eq!(s.status, CompatStatus::Supported);
 }
+
